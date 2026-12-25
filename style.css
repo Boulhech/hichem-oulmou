@@ -42,7 +42,7 @@ a:hover { text-decoration-color: var(--color-accent); }
 .hero h1 { margin-top: var(--space-sm); font-size: clamp(3.5rem, min(13vw, 17svh), 9.5rem); font-weight: 400; line-height: 0.92; }
 .hero h1 span { color: var(--color-accent); }
 .hero .lead { margin-top: var(--space-md); }
-.hero .btn { margin-top: var(--space-lg); }
+.hero .btn { margin-top: var(--space-2xl); }
 
 /* portrait: three stacked cards, the cut-out photo rises above the front one */
 .portrait { --r: 28px; --tilt: 8deg; position: relative; width: min(clamp(220px, 40svh, 330px), 64vw); aspect-ratio: 5 / 6; margin-top: calc(var(--space-2xl) + var(--space-lg)); }
@@ -152,7 +152,12 @@ html:not(.js) .timeline { display: none; }
 
 @media (max-width: 60rem) {
   .case__grid, .services, .shorts__head, .footer__row, .panel { display: grid; grid-template-columns: minmax(0, 1fr); }
-  .case__grid, .services { row-gap: var(--space-xl); }
+  .services { row-gap: var(--space-xl); }
+  /* the videos come first, the channel figures second */
+  .case__grid { row-gap: 0; }
+  .case__text { display: contents; }
+  .case__grid .capture { margin-top: var(--space-lg); }
+  .case__text .capture { order: 1; }
   .panel { gap: var(--space-md); }
   .inspector { padding-top: 0; border-top: 0; gap: var(--space-xs); min-height: 6.5rem; align-content: start; }
   .columns { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: var(--space-xl); }
